@@ -28,8 +28,22 @@ export function RealisationsList({ projects }: { projects: ShowcaseItem[] }) {
         .v-rea-filter{font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid rgba(0,0,0,.18);background:transparent;color:inherit;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
         .v-rea-filter:hover{border-color:currentColor}
         .v-rea-filter[aria-pressed="true"]{background:#111;color:#fff;border-color:#111}
+        .v-rea-select{display:none;width:100%;margin:0 0 20px;font:inherit;font-size:15px;font-weight:600;padding:12px 44px 12px 16px;border-radius:12px;border:1px solid rgba(0,0,0,.18);color:inherit;cursor:pointer;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
+        @media (max-width:720px){.v-rea-filters{display:none}.v-rea-select{display:block}}
         .v-rea-empty{padding:48px 0;text-align:center;opacity:.65}
       `}</style>
+      <select
+        className="v-rea-select"
+        aria-label="Filtrer les réalisations"
+        value={active}
+        onChange={(e) => setActive(e.target.value)}
+      >
+        {["Tous", ...FILTERS].map((f) => (
+          <option key={f} value={f}>
+            {f}
+          </option>
+        ))}
+      </select>
       <ul className="v-rea-filters" aria-label="Filtrer les réalisations">
         {["Tous", ...FILTERS].map((f) => (
           <li key={f}>
