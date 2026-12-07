@@ -2,6 +2,7 @@
 export type ShowcaseItem = { name: string; type: string; file: string };
 
 export const SHOWCASE_PROJECTS: ShowcaseItem[] = [
+  { name: "UDFN Basketball", type: "Site internet", file: "udfn-basketball" },
   { name: "Popi Kids", type: "Site internet", file: "popi-kids" },
   { name: "Fast Track Conciergerie", type: "Site internet", file: "fast-track-conciergerie" },
   { name: "Comité Handball 93", type: "Site internet", file: "comite-handball-93" },
